@@ -1,8 +1,23 @@
 # MekoShield — Remember the Attacker
 
+**Live Production Demo:** https://mekoshield-contextcon.onrender.com/  
+**Health Endpoint:** https://mekoshield-contextcon.onrender.com/health
+
 > **ContextCon Hackathon Submission** — Combining **Track 3: Agentic Fraud Detection** (*"Remember the Attacker"*), **Track 7: Best Auditability** (*"Show Your Work"*), and **Track 8: Token Efficiency** (*"Do More with Fewer Tokens"*).
 
 **MekoShield** is a zero-dependency, production-ready multi-agent fraud defense platform built on **YugabyteDB Meko** governed datapacks. Three specialized agents share verified attacker intelligence across two strictly isolated datapacks (`raw-fraud-signals` and `confirmed-attacker-patterns`), turning Wave 1 cold-start investigations into immediate, zero-reinvestigation blocks when returning attackers mutate IPs, devices, User-Agents, and transfer thresholds in Waves 2 and 3.
+
+---
+
+## Live Production Screenshots
+
+| 1. 2-Datapack Governance & Self-Learning (`58.3% → 100%`) | 2. `<2-Minute` Audit Trace Replay (Track 7) |
+| --- | --- |
+| ![Governance & Self-Learning](docs/screenshots/01-governance-self-learning.png) | ![Audit Trace Replay](docs/screenshots/02-audit-trace-replay.png) |
+
+| 3. 10 vs 10 Token Efficiency Benchmark (`-67.7%` Tokens) | 4. Verified Meko Cloud REST & MCP Streamable HTTP |
+| --- | --- |
+| ![10v10 Token Benchmark](docs/screenshots/03-benchmark-10v10-charts.png) | ![Meko Cloud Sync](docs/screenshots/04-meko-cloud-sync-log.png) |
 
 ---
 
