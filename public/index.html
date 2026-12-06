@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MekoShield — Multi-Agent Fraud Detection &amp; Governed Meko Memory</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">MS</div>
+        <div>
+          <h1 class="brand-title">MekoShield <span class="badge-track">ContextCon · Tracks 3, 7 &amp; 8</span></h1>
+          <p class="brand-sub">Remember the Attacker · Governed 2-Datapack Memory · Audit Traces · Token Efficiency</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div id="modePill" class="mode-pill mode-mirror" title="Active Meko runtime mode">
+          <span class="dot"></span>
+          <span id="modePillText">Loading mode...</span>
+        </div>
+        <button id="openTokenModalBtn" class="btn btn-outline" type="button">Connect Meko Cloud</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Strip -->
+      <section class="kpi-grid" aria-label="Key Performance Metrics">
+        <article class="kpi-card">
+          <span class="kpi-label">Synthetic Telemetry Events</span>
+          <strong id="kpiEvents" class="kpi-value">2,000</strong>
+          <span id="kpiEventsSub" class="kpi-sub">RFC 5737 TEST-NET · Zero PII</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Repeat-Attacker Recall</span>
+          <strong id="kpiRecall" class="kpi-value accent-emerald">--</strong>
+          <span id="kpiRecallSub" class="kpi-sub">Wave 1 Cold Start vs Wave 2/3</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Token Reduction (10v10)</span>
+          <strong id="kpiTokenSaved" class="kpi-value accent-cyan">--</strong>
+          <span id="kpiTokenSavedSub" class="kpi-sub">Meko Shared Memory vs Stateless</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">2-Datapack Governance</span>
+          <strong id="kpiPromoted" class="kpi-value accent-amber">--</strong>
+          <span id="kpiPromotedSub" class="kpi-sub">Confirmed Patterns · Isolation Guard</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Audit Decision Traces</span>
+          <strong id="kpiTraces" class="kpi-value">--</strong>
+          <span id="kpiTracesSub" class="kpi-sub">&lt;2-Min Briefs · Deterministic Replay</span>
+        </article>
+      </section>
+
+      <!-- Tabs Navigation -->
+      <nav class="tab-nav" role="tablist" aria-label="MekoShield Workspace Tabs">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="simulation">
+          1. Live Attack Simulation &amp; Governance
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="traces">
+          2. &lt;2-Min Audit Trace Replay (Track 7)
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="benchmark">
+          3. 10 vs 10 Token Benchmark (Track 8)
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="meko">
+          4. Live Meko Cloud Sync &amp; Protocol
+        </button>
+      </nav>
+
+      <!-- Global Toast Banner -->
+      <div id="statusToast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- TAB 1: SIMULATION & 2-DATAPACK GOVERNANCE -->
+      <section id="tab-simulation" class="tab-panel active">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Self-Learning Multi-Agent Pipeline Controls</h2>
+              <p class="muted">
+                Walk through the complete <strong>Remember the Attacker</strong> loop step-by-step, or run the full 3-wave cycle across all 2,000 synthetic events.
+              </p>
+            </div>
+            <div class="btn-row">
+              <button id="btnReset" class="btn btn-ghost" type="button">Reset Sandbox</button>
+              <button id="btnWave1" class="btn btn-secondary" type="button">1. Run Wave 1 (Cold)</button>
+              <button id="btnPromoteAll" class="btn btn-amber" type="button">2. Confirm &amp; Promote (A &rarr; B)</button>
+              <button id="btnWave2" class="btn btn-emerald" type="button">3. Run Wave 2 (Mutated)</button>
+              <button id="btnWave3" class="btn btn-emerald" type="button">4. Run Wave 3 (Adaptive)</button>
+              <button id="btnFullCycle" class="btn btn-primary" type="button">Run Full 3-Wave Demo</button>
+            </div>
+          </div>
+
+          <!-- 3 Agents Pipeline Flow -->
+          <div class="agent-strip">
+            <div class="agent-box">
+              <span class="agent-tag">Agent 1</span>
+              <strong>SignalIngestorAgent</strong>
+              <p>Normalizes synthetic telemetry &amp; writes anomalies ONLY to <code>raw-fraud-signals</code>.</p>
+            </div>
+            <div class="agent-arrow">&rarr;</div>
+            <div class="agent-box">
+              <span class="agent-tag">Agent 2</span>
+              <strong>PatternMemoryAgent</strong>
+              <p>Calls <code>context_search</code> on <code>confirmed-attacker-patterns</code>; explains gaps (&lt;0.75).</p>
+            </div>
+            <div class="agent-arrow">&rarr;</div>
+            <div class="agent-box">
+              <span class="agent-tag">Agent 3</span>
+              <strong>EscalationAuditorAgent</strong>
+              <p>Applies policy gate, builds &lt;2-min brief, logs decision trace &amp; token savings.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Strictly Separated Governed Datapacks -->
+        <div class="two-col">
+          <article class="panel-card dp-card dp-raw">
+            <div class="dp-header">
+              <div>
+                <span class="pill pill-amber">DATAPACK A · UNVERIFIED TELEMETRY</span>
+                <h3>raw-fraud-signals</h3>
+              </div>
+              <button id="btnTestViolation" class="btn btn-danger-outline btn-sm" type="button">
+                Test Isolation Guard
+              </button>
+            </div>
+            <p class="muted">High-volume unverified anomalies. <strong>autoDecisionEligible: false</strong>. Cannot write directly into Datapack B.</p>
+            <div id="dpRawMetrics" class="mini-stats"></div>
+            <div id="violationBanner" class="inline-alert hidden"></div>
+          </article>
+
+          <article class="panel-card dp-card dp-confirmed">
+            <div class="dp-header">
+              <div>
+                <span class="pill pill-emerald">DATAPACK B · GOVERNED SHARED MEMORY</span>
+                <h3>confirmed-attacker-patterns</h3>
+              </div>
+              <span class="pill pill-cyan">HUMAN-APPROVED ONLY</span>
+            </div>
+            <p class="muted">Human-verified attacker TTPs, fingerprints &amp; mule rings. <strong>autoDecisionEligible: true</strong> for zero-reinvestigation catches.</p>
+            <div id="dpConfirmedMetrics" class="mini-stats"></div>
+          </article>
+        </div>
+
+        <!-- Wave Progression Cards & Chart -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Wave-by-Wave Learning Curve (2,000 Events)</h2>
+              <p class="muted">Observe recall jump and token spend drop once Wave 1 findings are promoted to Datapack B before Wave 2 &amp; Wave 3.</p>
+            </div>
+          </div>
+          <div id="waveCards" class="wave-grid"></div>
+          <div id="waveChartBox" class="chart-box"></div>
+        </div>
+
+        <!-- Candidate Attacker Patterns Queue (Human-in-the-Loop) -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Human-in-the-Loop Pattern Promotion Queue (Datapack A &rarr; Datapack B)</h2>
+              <p class="muted">Analysts inspect candidate multi-stage ATO signatures discovered in <code>raw-fraud-signals</code> and promote verified TTPs into <code>confirmed-attacker-patterns</code>.</p>
+            </div>
+          </div>
+          <div id="candidatesGrid" class="candidates-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: <2-MINUTE AUDIT TRACE REPLAY (TRACK 7) -->
+      <section id="tab-traces" class="tab-panel">
+        <div class="trace-layout">
+          <aside class="panel-card trace-sidebar">
+            <div class="panel-head compact">
+              <h2>Decision Traces (12)</h2>
+              <div class="filter-pills">
+                <button class="filter-btn active" data-wave-filter="all">All</button>
+                <button class="filter-btn" data-wave-filter="1">W1</button>
+                <button class="filter-btn" data-wave-filter="2">W2</button>
+                <button class="filter-btn" data-wave-filter="3">W3</button>
+              </div>
+            </div>
+            <div id="traceList" class="trace-list"></div>
+          </aside>
+
+          <div id="traceDetail" class="trace-detail">
+            <div class="panel-card">
+              <p class="muted">Select a decision trace to inspect its &lt;2-minute brief, multi-agent tool steps, and deterministic replay verification.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 10 vs 10 TOKEN EFFICIENCY BENCHMARK (TRACK 8) -->
+      <section id="tab-benchmark" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>10 Stateless Baseline vs 10 Meko Shared-Memory Runs</h2>
+              <p class="muted" id="benchPricingNote">
+                Measures exact tokens, estimated cost, latency, precision, recall, and F1 parity across all 2,000 events (10 batch scenarios &times; 2 modes).
+              </p>
+            </div>
+            <button id="btnRerunBench" class="btn btn-primary" type="button">Re-Run 10 vs 10 Benchmark</button>
+          </div>
+          <div id="benchKpis" class="mini-stats five-col"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <h3>Tokens Used per Run (Stateless vs Meko Shared Memory)</h3>
+            <p class="muted small">Lower is better — Wave 2 &amp; Wave 3 runs avoid re-reading raw wave logs.</p>
+            <div id="benchTokensSvg" class="chart-box"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Detection Quality Parity (Recall &amp; F1 by Wave)</h3>
+            <p class="muted small">Higher is better — Meko achieves stronger accuracy with far fewer tokens.</p>
+            <div id="benchQualitySvg" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Detailed 10-Pair Benchmark Matrix (<code>track_token_usage</code>)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Wave</th>
+                  <th>Stateless Tokens</th>
+                  <th>Meko Tokens</th>
+                  <th>Saved %</th>
+                  <th>Latency (Base &rarr; Meko)</th>
+                  <th>Cost (Base &rarr; Meko)</th>
+                  <th>Recall (Base &rarr; Meko)</th>
+                  <th>F1 Parity</th>
+                </tr>
+              </thead>
+              <tbody id="benchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LIVE MEKO CLOUD SYNC & PROTOCOL -->
+      <section id="tab-meko" class="tab-panel">
+        <div class="two-col">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Meko Cloud &amp; Local Server Integration</h2>
+                <p class="muted">Verified against official <code>yugabyte/meko</code> REST <code>/api/v1</code> and MCP Streamable HTTP <code>/mcp</code> endpoints.</p>
+              </div>
+              <button id="btnSyncCloud" class="btn btn-emerald btn-sm" type="button">Sync Datapacks Now</button>
+            </div>
+            <div id="mekoConnDetails" class="kv-list"></div>
+            <div id="syncResultBox" class="inline-alert hidden"></div>
+          </div>
+
+          <div class="panel-card">
+            <h2>Verified <code>curl</code> &amp; MCP Payloads</h2>
+            <p class="muted">Run directly against <code>https://cloud.mekodata.ai/api/v1</code> and <code>https://mcp.mekodata.ai/mcp</code> with your <code>MEKO_TOKEN</code>.</p>
+            <div id="curlSnippets" class="code-stack"></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Sanitized Protocol Audit Log</h2>
+              <p class="muted">Every outbound REST &amp; MCP request/response (all Bearer tokens strictly redacted as <code>***REDACTED***</code>).</p>
+            </div>
+            <button id="btnRefreshLog" class="btn btn-ghost btn-sm" type="button">Refresh Log</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Transport</th>
+                  <th>Method / Tool</th>
+                  <th>Endpoint</th>
+                  <th>Status</th>
+                  <th>Latency</th>
+                  <th>Preview</th>
+                </tr>
+              </thead>
+              <tbody id="protocolLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BYO MEKO_TOKEN Modal (Runtime Header Only, Never Stored on Disk) -->
+    <div id="tokenModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
+      <div class="modal-card">
+        <div class="panel-head">
+          <h2 id="tokenModalTitle">Connect Live Meko Cloud / Local Meko</h2>
+          <button id="closeTokenModalBtn" class="btn btn-ghost btn-sm" type="button">&times;</button>
+        </div>
+        <p class="muted">
+          Optional for judges: supply a runtime <code>MEKO_TOKEN</code> sent only in the in-memory <code>X-Meko-Token</code> header.
+          It is <strong>never written to disk, never logged, and never persisted</strong>. Leave blank to continue using the transparent Local Meko Mirror.
+        </p>
+        <form id="tokenForm" class="form-stack">
+          <label>
+            <span>Meko Bearer Token (<code>MEKO_TOKEN</code>)</span>
+            <input id="inputMekoToken" type="password" autocomplete="off" placeholder="Paste Meko Cloud or local client token..." />
+          </label>
+          <label>
+            <span>Meko REST Base URL (<code>MEKO_BASE_URL</code>)</span>
+            <input id="inputMekoBaseUrl" type="url" value="https://cloud.mekodata.ai/api/v1" />
+          </label>
+          <label>
+            <span>Meko MCP Streamable HTTP URL (<code>MEKO_MCP_URL</code>)</span>
+            <input id="inputMekoMcpUrl" type="url" value="https://mcp.mekodata.ai/mcp" />
+          </label>
+          <div id="tokenVerifyMsg" class="inline-alert hidden"></div>
+          <div class="btn-row end">
+            <button id="clearTokenBtn" class="btn btn-ghost" type="button">Use Local Mirror</button>
+            <button class="btn btn-primary" type="submit">Verify &amp; Attach Session Token</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mekoshield-contextcon
+    runtime: node
+    plan: free
+    buildCommand: "echo 'Zero external dependencies — ready to run'"
+    startCommand: "node server.mjs"
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MEKO_BASE_URL
+        value: https://cloud.mekodata.ai/api/v1
+      - key: MEKO_MCP_URL
+        value: https://mcp.mekodata.ai/mcp
+      - key: MEKO_TOKEN
+        sync: false
